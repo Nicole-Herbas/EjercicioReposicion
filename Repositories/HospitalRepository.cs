@@ -18,14 +18,35 @@ namespace Security.Repositories
             await _db.SaveChangesAsync();
         }
 
+        public async Task Delete(Guid id)
+        {
+            var hospital = await _db.Hospitals.FirstOrDefaultAsync(x => x.Id == id);
+            if (hospital != null)
+            {
+                _db.Hospitals.Remove(hospital);
+                await _db.SaveChangesAsync();
+            }
+        }
+
         public async Task<IEnumerable<Hospital>> GetAll()
         {
             return await _db.Hospitals.ToListAsync();
         }
 
+        public async Task<IEnumerable<Hospital>> GetAllHospitals(int type)
+        {
+            return await _db.Hospitals.Where(h => h.Type == type).ToListAsync();
+        }
+
         public async Task<Hospital?> GetOne(Guid id)
         {
             return await _db.Hospitals.FirstOrDefaultAsync(x => x.Id == id);
+        }
+
+        public async Task Update(Hospital hospital)
+        {
+            _db.Hospitals.Update(hospital);
+            await _db.SaveChangesAsync();
         }
     }
 }

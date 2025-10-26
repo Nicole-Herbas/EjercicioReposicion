@@ -37,5 +37,36 @@ namespace Security.Controllers
             var hospital = await _service.CreateHospital(dto);
             return CreatedAtAction(nameof(GetOne), new { id = hospital.Id }, hospital);
         }
+
+        [HttpPut("{id}")]
+        [Authorize]
+        public async Task<IActionResult> UpdateHospital(Guid id, [FromBody] UpdateHospitalDto dto)
+        {
+            if (!ModelState.IsValid) return ValidationProblem(ModelState);
+            var updated = await _service.UpdateHospital(id, dto);
+            return Ok(updated);
+        }
+
+        [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> DeleteHospital(Guid id)
+        {
+            var success = await _service.DeleteHospital(id);
+            return success
+                ? NoContent()
+                : NotFound(new { error = "Book not found", status = 404 });
+        }
+
+        [HttpGet("type/{type}")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetHospitalsByType(int type)
+        {
+            if (type != 1 && type != 3)
+                return BadRequest("Solo se permiten hospitales de tipo 1 o 3.");
+
+            var hospitals = await _service.GetAllHospitals(type);
+            return Ok(hospitals);
+        }
+
     }
 }

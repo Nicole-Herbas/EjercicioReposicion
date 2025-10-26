@@ -8,5 +8,8 @@ namespace Security.Services
         Task<IEnumerable<Hospital>> GetAll();
         Task<Hospital> GetOne(Guid id);
         Task<Hospital> CreateHospital(CreateHospitalDto dto);
+        Task<IEnumerable<Hospital>> GetAllHospitals(int type);
+        Task<Hospital?> UpdateHospital(Guid id, UpdateHospitalDto dto);
+        Task<bool> DeleteHospital(Guid id);
     }
 }
